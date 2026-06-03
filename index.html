@@ -6,10 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Felipe Torres — Filosofia, vida espiritual e estudo.</title>
 
-    <!-- Google Fonts: Cinzel para Headings sóbrios e Forum para o Texto -->
+    <!-- Google Fonts: Cinzel para Headings, Lora e Inter para o Texto -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Forum&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400..700;1,400..700&display=swap"
         rel="stylesheet">
 
     <style>
@@ -32,7 +32,8 @@
 
             /* Fontes */
             --font-heading: 'Cinzel', serif;
-            --font-body: 'Forum', serif;
+            --font-body: 'Lora', serif; /* Trocado de Forum para Lora (serifada mais grossa) */
+            --font-sans: 'Inter', sans-serif; /* Alternativa moderna sem serifa */
         }
 
         * {
@@ -143,8 +144,8 @@
             color: var(--text-dark);
             margin-bottom: 3.5rem;
             max-width: 640px;
-            letter-spacing: 0.01em;
-            font-weight: normal;
+            letter-spacing: -0.01em;
+            font-weight: 500; /* Peso médio encorpado */
         }
 
         .highlight-accent {
