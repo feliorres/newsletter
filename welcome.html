@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bem-vindo — Felipe Torres</title>
+    
+    <!-- Google Fonts: Cinzel para Headings, Lora e Inter para o Texto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Cores Curadas - Paleta Creme Original */
+            --bg-cream: #FAF6F0;
+            --text-dark: #2C1E17;
+            --text-muted: #614E43;
+            --border-light: rgba(44, 30, 23, 0.12);
+            --accent-clay: #8C6D58;
+            --accent-gold: #BFA17C;
+            --accent-wine: #8C3038;
+
+            /* Fontes */
+            --font-heading: 'Cinzel', serif;
+            --font-body: 'Lora', serif;
+            --font-sans: 'Inter', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            font-family: var(--font-body);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Textura sutil de papel original */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.02;
+            pointer-events: none;
+            background-image: radial-gradient(var(--text-dark) 0.5px, transparent 0.5px), radial-gradient(var(--text-dark) 0.5px, var(--bg-cream) 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            z-index: 1;
+        }
+
+        /* Container Principal */
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem 1.5rem;
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+            z-index: 2;
+        }
+
+        /* Foto do Autor Redonda */
+        .profile-photo {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-clay);
+            margin-bottom: 1.5rem;
+            box-shadow: 0 6px 20px rgba(44, 30, 23, 0.08);
+        }
+
+        /* Título de Boas-vindas */
+        h1 {
+            font-family: var(--font-heading);
+            text-transform: uppercase;
+            font-size: 1.85rem;
+            letter-spacing: 0.18em;
+            line-height: 1.45;
+            color: var(--accent-wine);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        /* Subtítulo informativo */
+        .subtitle {
+            font-family: var(--font-heading);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.2em;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            font-weight: 500;
+        }
+
+        /* Conteúdo da Carta de Boas-vindas */
+        .welcome-letter {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: var(--text-dark);
+            text-align: left;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            border: 1px solid var(--border-light);
+            background-color: rgba(255, 255, 255, 0.35);
+            border-radius: 6px;
+        }
+
+        .welcome-letter p {
+            margin-bottom: 1.2rem;
+        }
+
+        .welcome-letter p:last-child {
+            margin-bottom: 0;
+        }
+
+        .welcome-letter strong {
+            color: var(--accent-wine);
+            font-weight: 600;
+        }
+
+        /* Botão para voltar */
+        .btn-back {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            border: 1px solid var(--text-dark);
+            background-color: transparent;
+            color: var(--text-dark);
+            font-family: var(--font-heading);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.2em;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            font-weight: 500;
+            border-radius: 6px;
+        }
+
+        .btn-back:hover {
+            background-color: var(--text-dark);
+            color: var(--bg-cream);
+            transform: translateY(-2px);
+        }
+
+        /* Marquee Bar de encerramento */
+        .marquee-container {
+            width: 100vw;
+            background-color: var(--text-dark);
+            color: var(--bg-cream);
+            padding: 0.85rem 0;
+            border-top: 1px solid var(--border-light);
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+            z-index: 2;
+            margin-top: auto;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 28s linear infinite;
+            padding-left: 100%;
+        }
+
+        .marquee-item {
+            font-family: var(--font-heading);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.25em;
+            display: inline-block;
+            font-weight: 500;
+        }
+
+        .marquee-separator {
+            margin: 0 2rem;
+            color: var(--accent-gold);
+            font-size: 0.75rem;
+        }
+
+        @keyframes marquee {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-100%, 0, 0); }
+        }
+
+        /* Responsividade */
+        @media (max-width: 480px) {
+            main {
+                padding: 2rem 1.2rem;
+            }
+            .profile-photo {
+                width: 75px;
+                height: 75px;
+            }
+            h1 {
+                font-size: 1.45rem;
+                letter-spacing: 0.12em;
+            }
+            .subtitle {
+                font-size: 0.75rem;
+                margin-bottom: 1.8rem;
+            }
+            .welcome-letter {
+                font-size: 1.05rem;
+                padding: 1.2rem;
+                margin-bottom: 2rem;
+            }
+            .btn-back {
+                padding: 0.9rem 2rem;
+                font-size: 0.8rem;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main>
+        <!-- Foto do Autor -->
+        <img class="profile-photo" src="foto_felipe.jpg" alt="Felipe Torres">
+        
+        <!-- Boas-vindas -->
+        <h1>Obrigado</h1>
+        <div class="subtitle">Você está inscrito</div>
+        
+        <!-- Carta do Autor -->
+        <div class="welcome-letter">
+            <p>Fico feliz em ter você conosco.</p>
+            <p>A partir de agora, você receberá nossas correspondências de <strong>filosofia, vida espiritual e estudos</strong> diretamente na sua caixa de entrada, todas as segundas, quartas e sextas-feiras.</p>
+            <p><strong>Um detalhe importante:</strong> para garantir que meus e-mails não caiam na aba de spam ou promoções, responda ao primeiro e-mail de boas-vindas com um simples "olá" ou adicione meu endereço aos seus contatos.</p>
+            <p>Nos vemos na próxima segunda-feira.</p>
+        </div>
+        
+        <!-- Botão de Retorno -->
+        <a href="index.html" class="btn-back">Voltar à página principal</a>
+    </main>
+
+    <!-- Marquee Bar -->
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <span class="marquee-item">estudo</span><span class="marquee-separator">✦</span>
+            <span class="marquee-item">sabedoria</span><span class="marquee-separator">✦</span>
+            <span class="marquee-item">filosofia</span><span class="marquee-separator">✦</span>
+            <span class="marquee-item">vida espiritual</span><span class="marquee-separator">✦</span>
+            <span class="marquee-item">catolicismo</span><span class="marquee-separator">✦</span>
+            <span class="marquee-item">família</span><span class="marquee-separator">✦</span>
+            <span class="marquee-item">educação</span><span class="marquee-separator">✦</span>
+            
+            <span class="marquee-item">estudo</span><span class="marquee-separator">✦</span>
+            <span class="marquee-item">sabedoria</span><span class="marquee-separator">✦</span>
+            <span class="marquee-item">filosofia</span><span class="marquee-separator">✦</span>
+            <span class="marquee-item">vida espiritual</span><span class="marquee-separator">✦</span>
+            <span class="marquee-item">catolicismo</span><span class="marquee-separator">✦</span>
+            <span class="marquee-item">família</span><span class="marquee-separator">✦</span>
+            <span class="marquee-item">educação</span>
+        </div>
+    </div>
+
+</body>
+</html>
